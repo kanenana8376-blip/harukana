@@ -132,7 +132,7 @@
 
       /* ---------- Hero ---------- */
       .hero {
-        position: relative; padding: 28px 0 44px;
+        position: relative; padding: 0 0 44px;
         background:
           radial-gradient(ellipse 60% 50% at 85% 10%, var(--sun-pale), transparent 70%),
           radial-gradient(ellipse 50% 40% at 0% 80%, var(--leaf-pale), transparent 70%);
@@ -141,9 +141,10 @@
       .hero-inner > * { min-width: 0; }
       .hero-media {
         position: relative; container-type: inline-size;
-        border-radius: var(--radius-lg); overflow: hidden;
-        box-shadow: var(--shadow); border: 3px solid var(--card);
-        aspect-ratio: 7 / 3;
+        width: 100%; overflow: hidden; margin-bottom: 28px;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        box-shadow: var(--shadow);
+        aspect-ratio: 7 / 3; max-height: 520px;
       }
       .hero-media img { width: 100%; height: 100%; object-fit: cover; }
       .hero-mark {
@@ -175,9 +176,13 @@
       .hero-cta { display: grid; gap: 12px; margin-top: 24px; }
       .hero-cta .sub-note { font-size: 14px; color: var(--ink-soft); text-align: center; margin-top: -4px; }
       @media (min-width: 860px) {
-        .hero { padding: 56px 0 72px; }
-        .hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; }
-        .hero-media { order: 2; }
+        .hero { padding: 0 0 72px; }
+        .hero-media { aspect-ratio: 21 / 8; margin-bottom: 44px; }
+        .hero-media img { object-position: 50% 40%; }
+        .hero-mark { left: 9cqw; }
+        .hero-mark b { font-size: min(5.6cqw, 72px); }
+        .hero-mark span { font-size: min(2.6cqw, 32px); }
+        .hero-inner { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
         .hero-cta { display: flex; flex-wrap: wrap; }
         .hero-cta .sub-note { grid-column: 1 / -1; text-align: left; }
       }
@@ -400,11 +405,11 @@
     <main>
       <!-- ===== ヒーロー ===== -->
       <section class="hero" id="top" style="padding-bottom:44px">
+        <div class="hero-media">
+          <img src="assets/hero.jpg" alt="もふもふの太陽のキャラクターと、若葉の鉢植え" width="1400" height="600" />
+          <p class="hero-mark"><b>HARUKANA</b><span>陽兼菜</span></p>
+        </div>
         <div class="wrap hero-inner">
-          <div class="hero-media">
-            <img src="assets/hero.jpg" alt="もふもふの太陽のキャラクターと、若葉の鉢植え" width="1400" height="600" />
-            <p class="hero-mark"><b>HARUKANA</b><span>陽兼菜</span></p>
-          </div>
           <div class="hero-text">
             <p class="overline">Fortune &amp; Handmade Tools</p>
             <h1><span class="ph">今日の吉方位から、</span><span class="ph">しあわせのおでかけへ。</span></h1>
