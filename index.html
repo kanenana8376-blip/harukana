@@ -280,6 +280,40 @@
       .link-desc { font-size: 13.5px; color: var(--ink-soft); }
       .chev { color: var(--leaf-deep); font-size: 22px; }
 
+
+      /* ---------- はじめかた（生年月日フォーム） ---------- */
+      .s-guide { padding: 48px 0 56px; }
+      .daily { max-width: 760px; margin: 0 auto 30px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 22px; text-align: center; box-shadow: var(--shadow); }
+      .daily-label { font-family: var(--f-round); font-weight: 700; font-size: 14px; color: var(--sun-deep); letter-spacing: 0.1em; }
+      .daily-text { font-family: var(--f-round); font-weight: 700; font-size: 19px; line-height: 1.8; margin-top: 4px; }
+      .guide-steps { list-style: none; counter-reset: g; margin: 0 auto; padding: 0; max-width: 760px; display: grid; gap: 14px; }
+      .guide-steps > li { counter-increment: g; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px 16px 62px; }
+      .guide-steps > li::before { content: counter(g); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: #3b2a05; font-family: var(--f-round); font-weight: 900; display: grid; place-items: center; line-height: 1; }
+      .guide-steps h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+      .guide-steps p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.8; }
+      .quick { display: grid; gap: 10px; margin-top: 12px; }
+      .quick label { font-family: var(--f-round); font-weight: 700; font-size: 14px; }
+      .quick input[type="date"] { width: 100%; min-height: 52px; font: inherit; font-size: 18px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+      .quick input[type="date"]:focus { outline: 3px solid var(--sun); outline-offset: 2px; border-color: var(--sun); }
+      .quick .note { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+      @media (min-width: 640px) { .quick { grid-template-columns: 1fr auto; align-items: end; } .quick .field { grid-column: 1; } .quick .btn { grid-column: 2; } .quick .note { grid-column: 1 / -1; } }
+
+      /* ---------- よくある質問 ---------- */
+      .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+      .faq details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
+      .faq summary { cursor: pointer; list-style: none; padding: 14px 48px 14px 18px; font-family: var(--f-round); font-weight: 700; position: relative; min-height: 52px; display: flex; align-items: center; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "＋"; position: absolute; right: 16px; color: var(--leaf-deep); font-size: 18px; }
+      .faq details[open] summary::after { content: "−"; }
+      .faq details p { padding: 0 18px 16px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.85; }
+
+      /* ---------- 利用者の声（入力後に表示） ---------- */
+      .voices { display: grid; gap: 14px; max-width: 760px; margin: 0 auto; }
+      .voice { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; margin: 0; }
+      .voice blockquote { margin: 0; line-height: 1.9; }
+      .voice figcaption { margin-top: 6px; font-size: 13.5px; color: var(--ink-soft); }
+      .foot-note { max-width: 36em; margin: 12px auto 0; font-size: 12.5px; line-height: 1.8; color: var(--ink-soft); }
+
       /* Footer */
       footer { text-align: center; padding: 40px 20px 48px; border-top: 1px solid var(--line); background: var(--bg-soft); }
       .foot-mark { width: 44px; height: 44px; margin: 0 auto 6px; }
@@ -374,6 +408,42 @@
           <li><b>看護師</b>が作成</li>
         </ul>
       </div>
+
+
+      <!-- ===== はじめかた ===== -->
+      <section class="s-guide" id="guide" aria-labelledby="guide-h">
+        <div class="wrap">
+          <div class="daily" aria-live="polite">
+            <div class="daily-label" id="dailyLabel">今日のひとこと</div>
+            <p class="daily-text" id="dailyText">お出かけ前に、深呼吸をひとつ。</p>
+          </div>
+          <div class="sec-head">
+            <span class="eyebrow" aria-hidden="true">How to</span>
+            <h2 id="guide-h">3ステップで、今日の吉方位</h2>
+          </div>
+          <ol class="guide-steps">
+            <li>
+              <h3>生年月日を入れる</h3>
+              <form class="quick" id="quick" novalidate>
+                <div class="field">
+                  <label for="q-birth">生年月日</label>
+                  <input type="date" id="q-birth" min="1900-03-01" max="2100-12-31" autocomplete="off" required />
+                </div>
+                <button class="btn btn-sun" type="submit">吉方位を見る <span aria-hidden="true">→</span></button>
+                <p class="note" id="q-msg">入れた生年月日は、この端末の中だけに保存し、外部には送信しません。共有の端末では、使い終わったあとに「吉方位さんぽ」の「変更する」から別の日付にしてください。</p>
+              </form>
+            </li>
+            <li>
+              <h3>今日の吉方位が分かる</h3>
+              <p>「吉方位さんぽ」が、その日の吉方位だけをお知らせします。次からは入力なしで開けます。</p>
+            </li>
+            <li>
+              <h3>お出かけを楽しむ</h3>
+              <p>結果は参考情報です。気になる方角に、ちょっとだけ足をのばしてみてください。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
       <!-- ===== 無料ツール（メイン） ===== -->
       <section id="free" aria-labelledby="free-h">
@@ -500,6 +570,54 @@
         </div>
       </section>
 
+
+      <!-- ===== 利用者の声 =====
+           掲載できる感想が集まったら、下の hidden を消して、<figure class="voice"> を足してください。
+           例：
+           <figure class="voice"><blockquote>感想の文章</blockquote><figcaption>— 30代・看護師さん</figcaption></figure>
+      -->
+      <section id="voices" aria-labelledby="voices-h" hidden>
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="eyebrow" aria-hidden="true">Voices</span>
+            <h2 id="voices-h">いただいた声</h2>
+          </div>
+          <div class="voices"></div>
+        </div>
+      </section>
+
+      <!-- ===== よくある質問 ===== -->
+      <section class="s-faq" id="faq" aria-labelledby="faq-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="eyebrow" aria-hidden="true">FAQ</span>
+            <h2 id="faq-h">よくある質問</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>料金はかかりますか？</summary>
+              <p>「吉方位さんぽ」「ふくさんぽ」は、どちらも無料でお使いいただけます。</p>
+            </details>
+            <details>
+              <summary>入れた生年月日は、どこかに送られますか？</summary>
+              <p>どちらのツールも、入力した生年月日は端末の中だけで計算し、外部には送信しません。「吉方位さんぽ」は、最初に入れた生年月日をこの端末のブラウザの中だけに保存します。「ふくさんぽ」は、「この端末に入力内容を保存する」を選んだときだけ保存します（初期設定はオフです）。</p>
+            </details>
+            <details>
+              <summary>家族や友だちと共有している端末でも使えますか？</summary>
+              <p>使えます。ただ、「吉方位さんぽ」は生年月日を端末に保存するので、使い終わったあとに「変更する」から別の日付にしてください。「ふくさんぽ」は、保存のスイッチをオフのままにしておけば、保存されません。</p>
+            </details>
+            <details>
+              <summary>結果は当たりますか？</summary>
+              <p>九星気学などの伝統的な考え方をもとにした参考情報です。科学的な根拠や、結果を保証するものではありません。お出かけや大切な判断は、ご自身の考えと状況を優先してください。</p>
+            </details>
+            <details>
+              <summary>「吉方位さんぽ」と「ふくさんぽ」は、どちらを使えばいいですか？</summary>
+              <p>今日の吉方位をさっと知りたいときは「吉方位さんぽ」、本命星や相性、算命学・四柱推命まで見たいときは「ふくさんぽ」がおすすめです。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== LINE / note ===== -->
       <section class="s-line" id="line" aria-labelledby="line-h">
         <div class="wrap">
@@ -562,6 +680,7 @@
         <li><a href="#links">LINKS</a></li>
       </ul>
       <small>HARUKANA（はるかな）</small>
+      <p class="foot-note">掲載している占いの結果は、九星気学などの考え方をもとにした参考情報で、結果を保証するものではありません。入力した生年月日は、外部には送信されません。</p>
     </footer>
 
     <dialog id="zoom" aria-label="ツール画面の拡大">
@@ -574,6 +693,33 @@
       <a class="btn btn-sun" href="https://kanenana8376-blip.github.io/kippou/" target="_blank" rel="noopener">今日の吉方位を見る（無料） <span aria-hidden="true">→</span></a>
     </div>
   <script>
+      (function () {
+        var KIPPOU = "https://kanenana8376-blip.github.io/kippou/";
+        var KEY = "kippo-birth";
+        var MSG = ["今日は、いつもと違う道を歩いてみませんか。","深呼吸をひとつ。それだけで、気持ちが少しゆるみます。","行ってみたかった場所を、ひとつ思い出してみましょう。","朝の光を、少しだけ浴びてからスタートです。","小さな「ありがとう」を、ひとつ伝えてみましょう。","お気に入りの飲み物を持って、近くまでおでかけ。","がんばった自分に、「おつかれさま」を。","今日の空の色を、ちょっと見上げてみましょう。","歩くのが好きな日は、少し遠くの公園まで。","いつものお店で、いつもと違うメニューを選んでみましょう。","帰り道に、季節の香りを探してみませんか。","予定の合間に、5分だけ外の空気を吸いましょう。","窓を開けて、部屋の空気を入れ替えましょう。","気になっていた本屋さんや雑貨屋さんへ、ふらり。","今日は、無理をしない日にしましょう。","好きな音楽を聞きながら、のんびり歩きましょう。","帰ったら、温かいものでほっとひと息。","誰かの「いいね」より、自分の「好き」を大切に。","写真を一枚、撮ってみませんか。お出かけの記念に。","迷ったら、まず一歩だけ動いてみましょう。","今日見つけた小さな「いいこと」を、思い出してみましょう。","水を一杯飲んで、体をいたわりましょう。","早めに眠る日にするのも、すてきなおでかけ準備です。","好きな景色を、スマホの待ち受けにしてみましょう。","今日は、景色を見ながらゆっくり移動してみましょう。","道ばたの花や木に、目をむけてみましょう。","ひとつ、やることを手放してみましょう。","「いってきます」と「ただいま」を、ていねいに。","帰りに、ちょっと甘いものでごほうびを。","今月のがんばりを、ふり返ってみましょう。","ひと月の終わりは、感謝を込めて。"];
+        var MON = ["睦月","如月","弥生","卯月","皐月","水無月","文月","葉月","長月","神無月","霜月","師走"];
+        var now = new Date();
+        var t = document.getElementById("dailyText"), l = document.getElementById("dailyLabel");
+        if (t) t.textContent = MSG[(now.getDate() - 1) % MSG.length];
+        if (l) l.textContent = (now.getMonth() + 1) + "月 " + MON[now.getMonth()] + "｜今日のひとこと";
+
+        var form = document.getElementById("quick"), inp = document.getElementById("q-birth"), msg = document.getElementById("q-msg");
+        if (!form || !inp) return;
+        function valid(v) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+          return v >= "1900-03-01" && v <= "2100-12-31" && !isNaN(new Date(v + "T00:00:00").getTime());
+        }
+        try { var s = localStorage.getItem(KEY); if (s && valid(s)) inp.value = s; } catch (e) {}
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = inp.value;
+          if (!valid(v)) { msg.textContent = "生年月日を、年・月・日の順に入れてください（1900年3月1日〜2100年12月31日）。"; inp.focus(); return; }
+          try { localStorage.setItem(KEY, v); } catch (err) {}
+          window.location.href = KIPPOU;
+        });
+      })();
+    </script>
+    <script>
       (function () {
         var bar = document.getElementById("bar");
         if (!bar || !("IntersectionObserver" in window)) { if (bar) bar.classList.add("show"); return; }
