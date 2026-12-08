@@ -339,6 +339,9 @@
       .voices { display: grid; gap: 14px; max-width: 760px; margin: 0 auto; }
       .voice { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; margin: 0; }
       .voice blockquote { margin: 0; line-height: 1.9; }
+      .voice-empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius-md); padding: 22px 20px; margin: 0; text-align: center; line-height: 1.95; font-weight: 500; }
+      .voice-cta { text-align: center; margin: 4px 0 0; }
+      .voice-note { text-align: center; margin: 0; font-size: 13.5px; color: var(--ink-soft); }
       .voice figcaption { margin-top: 6px; font-size: 13.5px; color: var(--ink-soft); }
       .foot-note { max-width: 36em; margin: 12px auto 0; font-size: 12.5px; line-height: 1.8; color: var(--ink-soft); }
 
@@ -628,13 +631,17 @@
            例：
            <figure class="voice"><blockquote>感想の文章</blockquote><figcaption>— 30代・看護師さん</figcaption></figure>
       -->
-      <section id="voices" aria-labelledby="voices-h" hidden>
+      <section id="voices" aria-labelledby="voices-h">
         <div class="wrap">
           <div class="sec-head">
             <span class="eyebrow" aria-hidden="true">Voices</span>
-            <h2 id="voices-h">いただいた声</h2>
+            <h2 id="voices-h">お客様の声</h2>
           </div>
-          <div class="voices"></div>
+          <div class="voices">
+            <p class="voice-empty"><span class="ph">ツールをお使いになった感想を、</span><span class="ph">公式LINEで</span><span class="ph">お待ちしています。</span><br /><span class="ph">「ここが便利だった」</span><span class="ph">「こうなったら</span><span class="ph">もっと嬉しい」</span><span class="ph">など、</span><span class="ph">ひとことで</span><span class="ph">大丈夫です。</span></p>
+            <p class="voice-cta"><a class="btn btn-ghost" href="https://line.me/R/ti/p/@041hozth" target="_blank" rel="noopener">LINEで感想を送る <span aria-hidden="true">→</span></a></p>
+            <p class="voice-note"><span class="ph">いただいた感想は、</span><span class="ph">ご本人の許可を</span><span class="ph">いただいてから</span><span class="ph">掲載します。</span></p>
+          </div>
         </div>
       </section>
 
