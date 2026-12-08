@@ -292,12 +292,16 @@
       .guide-steps > li::before { content: counter(g); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: #3b2a05; font-family: var(--f-round); font-weight: 700; display: grid; place-items: center; line-height: 1; }
       .guide-steps h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
       .guide-steps p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.8; }
-      .quick { display: grid; gap: 10px; margin-top: 12px; }
+      .quick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+      .quick .field { min-width: 0; }
       .quick label { font-family: var(--f-round); font-weight: 700; font-size: 14px; }
-      .quick input[type="date"] { width: 100%; min-height: 52px; font: inherit; font-size: 18px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+      .quick input[type="date"] { -webkit-appearance: none; appearance: none; display: block; max-width: 100%; min-width: 0; text-align: left; width: 100%; min-height: 52px; font: inherit; font-size: 18px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+      .quick input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.6em; }
       .quick input[type="date"]:focus { outline: 3px solid var(--sun); outline-offset: 2px; border-color: var(--sun); }
+      .quick .hint { font-weight: 500; font-size: 13px; color: var(--ink-soft); margin-left: 6px; }
+      .faq .q { display: block; }
       .quick .note { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
-      @media (min-width: 640px) { .quick { grid-template-columns: 1fr auto; align-items: end; } .quick .field { grid-column: 1; } .quick .btn { grid-column: 2; } .quick .note { grid-column: 1 / -1; } }
+      @media (min-width: 640px) { .quick { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .quick .field { grid-column: 1; } .quick .btn { grid-column: 2; } .quick .note { grid-column: 1 / -1; } }
 
 
       /* ---------- お仕事のご相談 ---------- */
@@ -441,20 +445,20 @@
               <h3>生年月日を入れる</h3>
               <form class="quick" id="quick" novalidate>
                 <div class="field">
-                  <label for="q-birth">生年月日</label>
+                  <label for="q-birth">生年月日<span class="hint">（タップして選びます）</span></label>
                   <input type="date" id="q-birth" min="1900-03-01" max="2100-12-31" autocomplete="off" required />
                 </div>
                 <button class="btn btn-sun" type="submit">吉方位を見る <span aria-hidden="true">→</span></button>
-                <p class="note" id="q-msg">入れた生年月日は、この端末の中だけに保存し、外部には送信しません。共有の端末では、使い終わったあとに「吉方位さんぽ」の「変更する」から別の日付にしてください。</p>
+                <p class="note" id="q-msg"><span class="ph">入れた生年月日は、</span><span class="ph">この端末の</span><span class="ph">中だけに保存し、</span><span class="ph">外部には送信しません。</span><span class="ph">共有の</span><span class="ph">端末では、</span><span class="ph">使い終わったあとに「吉方位さんぽ」の「変更する」</span><span class="ph">から別の</span><span class="ph">日付にしてください。</span></p>
               </form>
             </li>
             <li>
               <h3>今日の吉方位が分かる</h3>
-              <p>「吉方位さんぽ」が、その日の吉方位だけをお知らせします。次からは入力なしで開けます。</p>
+              <p><span class="ph">「吉方位さんぽ」が、</span><span class="ph">その日の</span><span class="ph">吉方位だけをお知らせします。</span><span class="ph">次からは入力なしで開けます。</span></p>
             </li>
             <li>
               <h3>お出かけを楽しむ</h3>
-              <p>結果は参考情報です。気になる方角に、ちょっとだけ足をのばしてみてください。</p>
+              <p><span class="ph">結果は</span><span class="ph">参考情報です。</span><span class="ph">気になる方角に、</span><span class="ph">ちょっとだけ足をのばしてみてください。</span></p>
             </li>
           </ol>
         </div>
@@ -632,24 +636,24 @@
           </div>
           <div class="faq">
             <details>
-              <summary>料金はかかりますか？</summary>
-              <p>「吉方位さんぽ」「ふくさんぽ」は、どちらも無料でお使いいただけます。</p>
+              <summary><span class="q"><span class="ph">料金はかかりますか？</span></span></summary>
+              <p><span class="ph">「吉方位さんぽ」</span><span class="ph">「ふくさんぽ」は、</span><span class="ph">どちらも無料でお使いいただけます。</span></p>
             </details>
             <details>
-              <summary>入れた生年月日は、どこかに送られますか？</summary>
-              <p>どちらのツールも、入力した生年月日は端末の中だけで計算し、外部には送信しません。「吉方位さんぽ」は、最初に入れた生年月日をこの端末のブラウザの中だけに保存します。「ふくさんぽ」は、「この端末に入力内容を保存する」を選んだときだけ保存します（初期設定はオフです）。</p>
+              <summary><span class="q"><span class="ph">入れた生年月日は、</span><span class="ph">どこかに送られますか？</span></span></summary>
+              <p><span class="ph">どちらのツールも、</span><span class="ph">入力した生年月日は</span><span class="ph">端末の</span><span class="ph">中だけで計算し、</span><span class="ph">外部には送信しません。</span><span class="ph">「吉方位さんぽ」は、</span><span class="ph">最初に</span><span class="ph">入れた生年月日をこの端末の</span><span class="ph">ブラウザの</span><span class="ph">中だけに保存します。</span><span class="ph">「ふくさんぽ」は、</span><span class="ph">「この端末に</span><span class="ph">入力内容を</span><span class="ph">保存する」を選んだときだけ保存します（初期設定は</span><span class="ph">オフです）。</span></p>
             </details>
             <details>
-              <summary>家族や友だちと共有している端末でも使えますか？</summary>
-              <p>使えます。ただ、「吉方位さんぽ」は生年月日を端末に保存するので、使い終わったあとに「変更する」から別の日付にしてください。「ふくさんぽ」は、保存のスイッチをオフのままにしておけば、保存されません。</p>
+              <summary><span class="q"><span class="ph">家族や</span><span class="ph">友だちと共有している端末でも使えますか？</span></span></summary>
+              <p><span class="ph">使えます。</span><span class="ph">ただ、</span><span class="ph">「吉方位さんぽ」は生年月日を</span><span class="ph">端末に</span><span class="ph">保存するので、</span><span class="ph">使い終わったあとに「変更する」</span><span class="ph">から別の</span><span class="ph">日付にしてください。</span><span class="ph">「ふくさんぽ」は、</span><span class="ph">保存の</span><span class="ph">スイッチを</span><span class="ph">オフのままにしておけば、</span><span class="ph">保存されません。</span></p>
             </details>
             <details>
-              <summary>結果は当たりますか？</summary>
-              <p>九星気学などの伝統的な考え方をもとにした参考情報です。科学的な根拠や、結果を保証するものではありません。お出かけや大切な判断は、ご自身の考えと状況を優先してください。</p>
+              <summary><span class="q"><span class="ph">結果は</span><span class="ph">当たりますか？</span></span></summary>
+              <p><span class="ph">九星気学などの伝統的な考え方をもとにした参考情報です。</span><span class="ph">科学的な根拠や、</span><span class="ph">結果を</span><span class="ph">保証するものではありません。</span><span class="ph">お出かけや大切な判断は、</span><span class="ph">ご自身の</span><span class="ph">考えと状況を</span><span class="ph">優先してください。</span></p>
             </details>
             <details>
-              <summary>「吉方位さんぽ」と「ふくさんぽ」は、どちらを使えばいいですか？</summary>
-              <p>今日の吉方位をさっと知りたいときは「吉方位さんぽ」、本命星や相性、算命学・四柱推命まで見たいときは「ふくさんぽ」がおすすめです。</p>
+              <summary><span class="q"><span class="ph">「吉方位さんぽ」と「ふくさんぽ」は、</span><span class="ph">どちらを使えばいいですか？</span></span></summary>
+              <p><span class="ph">今日の</span><span class="ph">吉方位をさっと知りたいときは「吉方位さんぽ」、</span><span class="ph">本命星や</span><span class="ph">相性、</span><span class="ph">算命学・四柱推命まで見たいときは「ふくさんぽ」がおすすめです。</span></p>
             </details>
           </div>
         </div>
