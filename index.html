@@ -206,6 +206,12 @@
       .about-media img { width: 100%; height: 100%; object-fit: cover; }
       .about-text h3 { font-size: 24px; font-weight: 900; margin-bottom: 10px; }
       .about-text p { color: var(--ink-soft); }
+      .steps { list-style: none; counter-reset: s; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+      .steps li { counter-increment: s; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 16px 12px 58px; }
+      .steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: var(--sun); color: #3b2a05; font-family: var(--f-round); font-weight: 900; display: grid; place-items: center; line-height: 1; }
+      .steps b { font-family: var(--f-round); font-size: 16px; color: var(--leaf-deep); }
+      .steps p { font-size: 15.5px; line-height: 1.8; margin-top: 2px; }
+      .about-text .sign { margin-top: 14px; }
       .about-text p + p { margin-top: 10px; }
       .about-text .sign { font-family: var(--f-round); font-weight: 700; color: var(--leaf-deep); }
       @media (min-width: 760px) { .about-grid { grid-template-columns: 260px 1fr; gap: 48px; } .about-media { width: 100%; } }
@@ -397,9 +403,21 @@
               <img src="assets/concept.jpg" alt="はるかなのキャラクター。もふもふの太陽と若葉の鉢植え" loading="lazy" width="800" height="800" />
             </div>
             <div class="about-text">
-              <h3>幸せの光を、あなたへ。</h3>
-              <p><span class="ph">看護師の</span><span class="ph">はるかなです。</span><span class="ph">あなたの『困った』を『よかった』に変えて、</span><span class="ph">暮らしと仕事に</span><span class="ph">小さな幸せを届けたいと思っています。</span></p>
-              <p><span class="ph">日々のなかで「あったらいいな」と思ったものを、</span><span class="ph">ひとつずつ形に</span><span class="ph">しています。</span></p>
+              <h3>「好き」と「困った」から、<span class="ph">ひとつずつ。</span></h3>
+              <ol class="steps">
+                <li>
+                  <b>はじまりは、占い。</b>
+                  <p><span class="ph">占いが好きで、</span><span class="ph">AIを使って</span><span class="ph">何かできないかと</span><span class="ph">思ったのが、</span><span class="ph">ツール作りの</span><span class="ph">はじまりです。</span></p>
+                </li>
+                <li>
+                  <b>次は、仕事の「困った」。</b>
+                  <p><span class="ph">仕事で困っている</span><span class="ph">ことはないかと</span><span class="ph">考えて、</span><span class="ph">看護師の勤務表を</span><span class="ph">作るツールを</span><span class="ph">作りました。</span></p>
+                </li>
+                <li>
+                  <b>コーチングでも、採用に。</b>
+                  <p><span class="ph">コーチングの場面でも、</span><span class="ph">もっと使いやすく</span><span class="ph">できないかと</span><span class="ph">考えてツールを作り、</span><span class="ph">代表に提案して、</span><span class="ph">採用されました。</span></p>
+                </li>
+              </ol>
               <p class="sign">― 看護師・はるかな</p>
             </div>
           </div>
