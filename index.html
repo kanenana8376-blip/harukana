@@ -7,7 +7,7 @@
     <meta name="description" content="看護師のはるかな（HARUKANA）のホームページ。今日の吉方位が分かる無料ツールと、暮らしと仕事が少しラクになる手作りツールを発信しています。" />
     <meta property="og:title" content="HARUKANA（はるかな）｜今日の吉方位から、しあわせのおでかけへ。" />
     <meta property="og:description" content="生年月日から今日の吉方位が分かる無料ツール「吉方位さんぽ」と、看護師が作った手作りツール。" />
-    <meta property="og:image" content="assets/mascot.jpg" />
+    <meta property="og:image" content="assets/hero.jpg" />
     <link rel="icon" href="data:," />
     <title>HARUKANA（はるかな）｜今日の吉方位から、しあわせのおでかけへ。</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -125,18 +125,19 @@
       }
       .hero-inner { display: grid; gap: 26px; align-items: center; }
       .hero-media {
+        position: relative; container-type: inline-size;
         border-radius: var(--radius-lg); overflow: hidden;
         box-shadow: var(--shadow); border: 3px solid var(--card);
-        aspect-ratio: 4 / 3; position: relative;
+        aspect-ratio: 7 / 3;
       }
+      .hero-media img { width: 100%; height: 100%; object-fit: cover; }
       .hero-mark {
-        position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px;
-        background: linear-gradient(to top, rgba(40, 36, 24, 0.62), rgba(40, 36, 24, 0));
-        color: #fff; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+        position: absolute; left: 5cqw; top: 50%; transform: translateY(-50%);
+        color: #fff; display: flex; flex-direction: column; align-items: center; gap: 1.2cqw;
+        text-shadow: 0 2px 14px rgba(40, 50, 30, 0.45);
       }
-      .hero-mark b { font-family: "Cormorant Garamond", Georgia, serif; font-style: normal; font-weight: 600; font-size: clamp(26px, 7.6vw, 42px); letter-spacing: 0.18em; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
-      .hero-mark span { font-family: var(--f-round); font-weight: 700; font-size: 15px; letter-spacing: 0.4em; opacity: 0.95; }
-      .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
+      .hero-mark b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 5.6cqw; letter-spacing: 0.2em; margin-right: -0.2em; line-height: 1.1; }
+      .hero-mark span { font-family: var(--f-round); font-weight: 700; font-size: 2.6cqw; letter-spacing: 0.5em; margin-right: -0.5em; }
       .overline { font-family: var(--f-display); font-style: italic; font-weight: 600; color: var(--leaf-deep); letter-spacing: 0.14em; font-size: 18px; }
       h1 { font-weight: 900; font-size: clamp(26px, 7.2vw, 42px); letter-spacing: 0.04em; margin: 6px 0 14px; }
       h1 .ph { white-space: nowrap; }
@@ -154,7 +155,7 @@
       @media (min-width: 860px) {
         .hero { padding: 56px 0 72px; }
         .hero-inner { grid-template-columns: 1.05fr 0.95fr; gap: 56px; }
-        .hero-media { order: 2; aspect-ratio: 6 / 5; }
+        .hero-media { order: 2; }
         .hero-cta { display: flex; flex-wrap: wrap; }
         .hero-cta .sub-note { grid-column: 1 / -1; text-align: left; }
       }
@@ -313,7 +314,7 @@
       <section class="hero" id="top" style="padding-bottom:44px">
         <div class="wrap hero-inner">
           <div class="hero-media">
-            <img src="assets/mascot.jpg" alt="もふもふの太陽のキャラクターと、若葉の鉢植え" width="1202" height="1008" />
+            <img src="assets/hero.jpg" alt="もふもふの太陽のキャラクターと、若葉の鉢植え" width="1400" height="600" />
             <p class="hero-mark"><b>HARUKANA</b><span>陽兼菜</span></p>
           </div>
           <div class="hero-text">
