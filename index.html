@@ -254,7 +254,7 @@
       @media (max-width: 380px) { .works { grid-template-columns: 1fr; } }
 
       /* LINE / note */
-      .s-line { padding: 56px 0; }
+      .s-line { padding: 8px 0 56px; }
       .line-card {
         max-width: 760px; margin: 0 auto; text-align: center;
         background: linear-gradient(160deg, var(--sun-pale), var(--leaf-pale));
@@ -459,7 +459,7 @@
               <span class="badge">無料</span>
               <h3>吉方位さんぽ</h3>
               <p class="for">今日の吉方位を、さっと知りたい方に</p>
-              <p><span class="ph">生年月日から、</span><span class="ph">今日の</span><span class="ph">吉方位が</span><span class="ph">分かる無料ツールです。</span><span class="ph">お出かけ前の</span><span class="ph">小さな楽しみにどうぞ。</span></p>
+              <p><span class="ph">生年月日から、</span><span class="ph">今日の吉方位が</span><span class="ph">分かる</span><span class="ph">無料ツールです。</span><span class="ph">お出かけ前の</span><span class="ph">小さな楽しみに</span><span class="ph">どうぞ。</span></p>
               <a class="btn btn-sun btn-block" href="https://kanenana8376-blip.github.io/kippou/" target="_blank" rel="noopener">吉方位さんぽをひらく <span aria-hidden="true">→</span></a>
             </article>
 
@@ -467,7 +467,7 @@
               <span class="badge">無料</span>
               <h3>ふくさんぽ</h3>
               <p class="for">本命星や相性まで、じっくり見たい方に</p>
-              <p><span class="ph">吉方位や</span><span class="ph">本命星、</span><span class="ph">相性などが見られる吉方位ツールです。</span><span class="ph">「今日の</span><span class="ph">吉方位から、</span><span class="ph">しあわせのおでかけへ。」</span></p>
+              <p><span class="ph">吉方位や</span><span class="ph">本命星、</span><span class="ph">相性などが</span><span class="ph">見られる</span><span class="ph">吉方位ツールです。</span><span class="ph">「今日の吉方位から、</span><span class="ph">しあわせのおでかけへ。」</span></p>
               <a class="btn btn-block" href="https://kanenana8376-blip.github.io/fukusanpo/" target="_blank" rel="noopener">ふくさんぽをひらく <span aria-hidden="true">→</span></a>
             </article>
           </div>
@@ -656,7 +656,7 @@
             </a>
             <a class="link-card" href="https://www.facebook.com/profile.php?id=61596746383562" target="_blank" rel="noopener">
               <span class="link-badge badge-fb" aria-hidden="true">f</span>
-              <span class="link-text"><span class="link-name">Facebookページ「はるかな」</span><span class="link-desc"><span class="ph">ツール作りのことや、</span><span class="ph">日々の発信。</span></span></span></span></span>
+              <span class="link-text"><span class="link-name"><span class="ph">Facebookページ</span><span class="ph">「はるかな」</span></span><span class="link-desc"><span class="ph">ツール作りのことや、</span><span class="ph">日々の発信。</span></span></span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
           </div>
@@ -723,13 +723,15 @@
       (function () {
         var bar = document.getElementById("bar");
         if (!bar || !("IntersectionObserver" in window)) { if (bar) bar.classList.add("show"); return; }
-        var hide = { hero: true, line: false, foot: false };
-        function update() { bar.classList.toggle("show", !hide.hero && !hide.line && !hide.foot); }
+        var hide = { hero: true, guide: false, free: false, line: false, foot: false };
+        function update() { bar.classList.toggle("show", !hide.hero && !hide.guide && !hide.free && !hide.line && !hide.foot); }
         function watch(el, key) {
           if (!el) return;
           new IntersectionObserver(function (e) { hide[key] = e[0].isIntersecting; update(); }).observe(el);
         }
         watch(document.querySelector(".hero-cta"), "hero");
+        watch(document.getElementById("guide"), "guide");
+        watch(document.getElementById("free"), "free");
         watch(document.getElementById("line"), "line");
         watch(document.querySelector("footer"), "foot");
       })();
