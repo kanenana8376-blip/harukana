@@ -298,6 +298,19 @@
       .quick .note { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
       @media (min-width: 640px) { .quick { grid-template-columns: 1fr auto; align-items: end; } .quick .field { grid-column: 1; } .quick .btn { grid-column: 2; } .quick .note { grid-column: 1 / -1; } }
 
+
+      /* ---------- お仕事のご相談 ---------- */
+      .s-consult { background: var(--leaf-pale); }
+      .consult-card { max-width: 760px; margin: 0 auto; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-lg); padding: 30px 22px 28px; box-shadow: var(--shadow); }
+      .consult-card .cycle { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; margin: 0 0 18px; }
+      .consult-card .cycle li { background: var(--sun-pale); color: var(--sun-deep); font-family: var(--f-round); font-weight: 900; font-size: 18px; padding: 2px 20px; border-radius: 999px; line-height: 1.8; }
+      .consult-card p { color: var(--ink-soft); }
+      .consult-card p + p { margin-top: 12px; }
+      .consult-card .big { font-family: var(--f-round); font-weight: 700; color: var(--ink); font-size: 18px; line-height: 1.9; text-align: center; }
+      .consult-card .cta { text-align: center; margin-top: 22px; }
+      .consult-card .cta .btn { width: 100%; max-width: 420px; }
+      .consult-card .small { font-size: 13.5px; line-height: 1.8; margin-top: 14px; text-align: center; }
+
       /* ---------- よくある質問 ---------- */
       .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
       .faq details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
@@ -365,6 +378,7 @@
           <li><a href="#free">無料ツール</a></li>
           <li><a href="#about">はるかなについて</a></li>
           <li><a href="#works">制作ツール</a></li>
+          <li><a href="#consult">ご相談</a></li>
           <li><a href="#line">LINE</a></li>
           <li><a href="#links">LINKS</a></li>
         </ul>
@@ -571,6 +585,28 @@
       </section>
 
 
+
+      <!-- ===== お仕事のご相談 ===== -->
+      <section class="s-consult" id="consult" aria-labelledby="consult-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="eyebrow" aria-hidden="true">Consult</span>
+            <h2 id="consult-h">お仕事の「めんどう」、ご相談ください</h2>
+          </div>
+          <div class="consult-card">
+            <ul class="cycle" aria-label="こんな頻度の作業">
+              <li>毎月</li><li>毎日</li><li>毎回</li>
+            </ul>
+            <p class="big"><span class="ph">パソコンで</span><span class="ph">同じ作業を</span><span class="ph">することがあって、</span><span class="ph">面倒だな</span><span class="ph">と思うことは</span><span class="ph">ありませんか？</span></p>
+            <p><span class="ph">お仕事での</span><span class="ph">お困りごとを、</span><span class="ph">お聞かせください。</span><span class="ph">私自身も、</span><span class="ph">勤務表づくり、</span><span class="ph">名刺の整理、</span><span class="ph">情報収集の</span><span class="ph">チェックリスト、</span><span class="ph">車の査定の試算など、</span><span class="ph">身近な「面倒」から</span><span class="ph">ツールを</span><span class="ph">作ってきました。</span></p>
+            <div class="cta">
+              <a class="btn btn-line" href="https://line.me/R/ti/p/@041hozth" target="_blank" rel="noopener">公式LINEで相談する <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="small"><span class="ph">まずは、</span><span class="ph">どんな作業が</span><span class="ph">どのくらい大変か、</span><span class="ph">ひとことで</span><span class="ph">大丈夫です。</span><span class="ph">ご相談の内容によっては、</span><span class="ph">お受けできない場合もあります。</span><span class="ph">個人情報や機密情報は、</span><span class="ph">送らないでください。</span></p>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== 利用者の声 =====
            掲載できる感想が集まったら、下の hidden を消して、<figure class="voice"> を足してください。
            例：
@@ -676,6 +712,7 @@
         <li><a href="#free">無料ツール</a></li>
         <li><a href="#about">はるかなについて</a></li>
         <li><a href="#works">制作ツール</a></li>
+          <li><a href="#consult">ご相談</a></li>
         <li><a href="#line">LINE</a></li>
         <li><a href="#links">LINKS</a></li>
       </ul>
@@ -723,8 +760,8 @@
       (function () {
         var bar = document.getElementById("bar");
         if (!bar || !("IntersectionObserver" in window)) { if (bar) bar.classList.add("show"); return; }
-        var hide = { hero: true, guide: false, free: false, line: false, foot: false };
-        function update() { bar.classList.toggle("show", !hide.hero && !hide.guide && !hide.free && !hide.line && !hide.foot); }
+        var hide = { hero: true, guide: false, free: false, consult: false, line: false, foot: false };
+        function update() { bar.classList.toggle("show", !hide.hero && !hide.guide && !hide.free && !hide.consult && !hide.line && !hide.foot); }
         function watch(el, key) {
           if (!el) return;
           new IntersectionObserver(function (e) { hide[key] = e[0].isIntersecting; update(); }).observe(el);
@@ -732,6 +769,7 @@
         watch(document.querySelector(".hero-cta"), "hero");
         watch(document.getElementById("guide"), "guide");
         watch(document.getElementById("free"), "free");
+        watch(document.getElementById("consult"), "consult");
         watch(document.getElementById("line"), "line");
         watch(document.querySelector("footer"), "foot");
       })();
