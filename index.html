@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -127,9 +127,16 @@
       .hero-media {
         border-radius: var(--radius-lg); overflow: hidden;
         box-shadow: var(--shadow); border: 3px solid var(--card);
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 4 / 3; position: relative;
       }
-      .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
+      .hero-mark {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px;
+        background: linear-gradient(to top, rgba(40, 36, 24, 0.62), rgba(40, 36, 24, 0));
+        color: #fff; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      }
+      .hero-mark b { font-family: "Cormorant Garamond", Georgia, serif; font-style: normal; font-weight: 600; font-size: clamp(26px, 7.6vw, 42px); letter-spacing: 0.18em; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
+      .hero-mark span { font-family: var(--f-round); font-weight: 700; font-size: 15px; letter-spacing: 0.4em; opacity: 0.95; }
+      .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
       .overline { font-family: var(--f-display); font-style: italic; font-weight: 600; color: var(--leaf-deep); letter-spacing: 0.14em; font-size: 18px; }
       h1 { font-weight: 900; font-size: clamp(26px, 7.2vw, 42px); letter-spacing: 0.04em; margin: 6px 0 14px; }
       h1 .ph { white-space: nowrap; }
@@ -307,6 +314,7 @@
         <div class="wrap hero-inner">
           <div class="hero-media">
             <img src="assets/mascot.jpg" alt="もふもふの太陽のキャラクターと、若葉の鉢植え" width="1202" height="1008" />
+            <p class="hero-mark"><b>HARUKANA</b><span>陽兼菜</span></p>
           </div>
           <div class="hero-text">
             <p class="overline">Fortune &amp; Handmade Tools</p>
