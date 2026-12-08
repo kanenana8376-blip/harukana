@@ -226,6 +226,7 @@
       .steps b { font-family: var(--f-round); font-size: 16px; color: var(--leaf-deep); }
       .steps p { font-size: 15.5px; line-height: 1.8; margin-top: 2px; }
       .about-text .sign { margin-top: 14px; }
+      .steps p, .free-card p, .line-card p, .consult-card p, .faq details p { text-wrap: balance; }
       .about-text p + p { margin-top: 10px; }
       .about-text .sign { font-family: var(--f-round); font-weight: 700; color: var(--leaf-deep); }
       @media (min-width: 760px) { .about-grid { grid-template-columns: 260px 1fr; gap: 48px; } .about-media { width: 100%; } }
@@ -250,6 +251,10 @@
       .work p { font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
       .tag { align-self: flex-start; margin-top: auto; font-size: 12px; font-weight: 700; font-family: var(--f-round); color: var(--leaf-deep); background: var(--leaf-pale); padding: 0 12px; border-radius: 999px; line-height: 1.9; }
       .work .tag { margin-top: 8px; }
+      .works .work:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+      .works .work:last-child:nth-child(odd) .work-shot { flex: 0 0 46%; aspect-ratio: auto; min-height: 150px; }
+      .works .work:last-child:nth-child(odd) .work-body { justify-content: center; }
+      @media (min-width: 860px) { .works .work:last-child:nth-child(odd) { grid-column: auto; flex-direction: column; } .works .work:last-child:nth-child(odd) .work-shot { flex: none; aspect-ratio: 4 / 3; } }
       .work-text .work-shot { display: grid; place-items: center; font-size: 44px; cursor: default; }
       @media (min-width: 860px) { .works { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
       @media (max-width: 380px) { .works { grid-template-columns: 1fr; } }
@@ -334,7 +339,8 @@
 
       /* Footer */
       footer { text-align: center; padding: 40px 20px 48px; border-top: 1px solid var(--line); background: var(--bg-soft); }
-      .foot-mark { width: 44px; height: 44px; margin: 0 auto 6px; }
+      .foot-mark { display: block; width: 44px; height: 44px; margin: 0 auto 6px; }
+      .foot-logo { display: inline-block; }
       .foot-logo { font-family: var(--f-round); font-weight: 700; letter-spacing: 0.2em; color: var(--ink); text-decoration: none; font-size: 18px; }
       .foot-nav { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; padding: 0; margin: 14px 0; }
       .foot-nav a { color: var(--ink-soft); text-decoration: none; font-size: 13px; letter-spacing: 0.12em; font-family: var(--f-round); font-weight: 700; padding: 8px 4px; display: inline-block; }
