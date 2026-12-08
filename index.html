@@ -138,6 +138,13 @@
       }
       .hero-mark b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 5.6cqw; letter-spacing: 0.2em; margin-right: -0.2em; line-height: 1.1; }
       .hero-mark span { font-family: var(--f-round); font-weight: 700; font-size: 2.6cqw; letter-spacing: 0.5em; margin-right: -0.5em; }
+      @media (max-width: 859px) {
+        .hero-media { aspect-ratio: 2 / 1; }
+        .hero-media img { object-position: 45% 50%; }
+        .hero-mark { left: 4.5cqw; gap: 1.6cqw; }
+        .hero-mark b { font-size: 7cqw; }
+        .hero-mark span { font-size: 3.6cqw; }
+      }
       .overline { font-family: var(--f-display); font-style: italic; font-weight: 600; color: var(--leaf-deep); letter-spacing: 0.14em; font-size: 18px; }
       h1 { font-weight: 900; font-size: clamp(26px, 7.2vw, 42px); letter-spacing: 0.04em; margin: 6px 0 14px; }
       h1 .ph { white-space: nowrap; }
