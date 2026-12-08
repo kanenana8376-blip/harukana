@@ -25,14 +25,14 @@
         --ink: #3b3526;
         --ink-soft: #5f5543;
         --line: #e6dcc3;
-        --leaf: #5d8a3c;
+        --leaf: #4a7a2c;
         --leaf-deep: #3f6527;
         --leaf-pale: #e7efdb;
         --sun: #f0a92e;
-        --sun-deep: #b9740a;
+        --sun-deep: #8f5a06;
         --sun-pale: #fdeed0;
         --line-green: #06c755;
-        --line-green-deep: #048a3b;
+        --line-green-deep: #037a34;
         --shadow: 0 8px 24px rgba(120, 96, 40, 0.12);
         --radius-lg: 28px;
         --radius-md: 18px;
@@ -76,7 +76,8 @@
       h1, h2, h3, p { overflow-wrap: anywhere; margin: 0; }
       h1, h2, h3 { font-family: var(--f-round); line-height: 1.5; }
       .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
-      .ph { display: inline-block; } /* 文節ごとに折り返すための塊 */
+      .ph { display: inline-block; }
+      p, h1, h2, h3 { word-break: auto-phrase; line-break: strict; text-wrap: pretty; } /* 文節ごとに折り返すための塊 */
 
       /* ---------- Buttons ---------- */
       .btn {
@@ -93,11 +94,11 @@
       .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
       .btn-sun { background: var(--sun); border-color: var(--sun); color: #3b2a05; box-shadow: 0 6px 16px rgba(240, 169, 46, 0.35); }
       .btn-ghost { background: transparent; color: var(--leaf-deep); box-shadow: none; }
-      .btn-line { background: var(--line-green-deep); border-color: var(--line-green-deep); box-shadow: 0 6px 16px rgba(5, 168, 71, 0.28); }
+      .btn-line { background: var(--line-green-deep); border-color: var(--line-green-deep); box-shadow: 0 6px 16px rgba(3, 122, 52, 0.28); }
       .btn-sm { min-height: 44px; padding: 8px 18px; font-size: 15px; white-space: nowrap; }
       .hero-cta .btn, .bar .btn { white-space: nowrap; }
       .btn-block { width: 100%; }
-      @media (prefers-reduced-motion: reduce) { .btn { transition: none; } html { scroll-behavior: auto; } }
+      @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .bar { transition: none; } html { scroll-behavior: auto; } }
 
       /* ---------- Header ---------- */
       .nav {
@@ -215,25 +216,23 @@
         background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md);
         overflow: hidden; display: flex; flex-direction: column;
       }
-      .work-shot { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
+      .work-shot { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; font: inherit; }
+      .zoom-hint { position: absolute; right: 8px; bottom: 8px; background: rgba(40, 36, 24, 0.7); color: #fff; font-size: 12px; font-weight: 700; padding: 0 10px; border-radius: 999px; line-height: 1.9; font-family: var(--f-round); }
+      dialog#zoom { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
+      dialog#zoom::backdrop { background: rgba(30, 28, 20, 0.78); }
+      dialog#zoom img { max-width: 92vw; max-height: 86vh; width: auto; height: auto; border-radius: 14px; background: #fff; margin: 0 auto; }
+      dialog#zoom button { display: block; margin: 12px auto 0; min-height: 44px; padding: 8px 28px; border-radius: 999px; border: 0; background: var(--card); color: var(--ink); font-family: var(--f-round); font-weight: 700; font-size: 15px; }
+      .works-note { text-align: center; margin-top: 26px; color: var(--ink-soft); font-size: 15px; }
+      .works-note a { font-weight: 700; }
       .work-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
       .work-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
       .work h3 { font-size: 16px; font-weight: 900; }
       .work p { font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
       .tag { align-self: flex-start; margin-top: auto; font-size: 12px; font-weight: 700; font-family: var(--f-round); color: var(--leaf-deep); background: var(--leaf-pale); padding: 0 12px; border-radius: 999px; line-height: 1.9; }
       .work .tag { margin-top: 8px; }
-      .work-text .work-shot { display: grid; place-items: center; font-size: 44px; }
+      .work-text .work-shot { display: grid; place-items: center; font-size: 44px; cursor: default; }
       @media (min-width: 860px) { .works { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
       @media (max-width: 380px) { .works { grid-template-columns: 1fr; } }
-
-      /* Gallery */
-      .s-gallery { background: var(--bg-soft); }
-      .gallery-grid { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 16px; margin-inline: -20px; scrollbar-width: thin; }
-      .gallery-item { flex: 0 0 min(220px, 58%); scroll-snap-align: center; margin: 0; }
-      .gallery-item img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
-      .gallery-item figcaption { font-size: 14px; font-weight: 700; text-align: center; margin-top: 10px; font-family: var(--f-round); line-height: 1.6; }
-      .gallery-hint { text-align: center; font-size: 13px; color: var(--ink-soft); }
-      @media (min-width: 860px) { .gallery-grid { margin-inline: 0; padding-inline: 0; } .gallery-item { flex-basis: 220px; } }
 
       /* LINE / note */
       .s-line { padding: 56px 0; }
@@ -272,15 +271,19 @@
 
       /* Mobile bottom bar */
       .bar { display: none; }
+      @media (max-width: 859px) { .nav > .btn { display: none; } }
       @media (max-width: 859px) {
-        body { padding-bottom: 76px; }
+        
         .bar {
           display: block; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
           padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
           background: color-mix(in srgb, var(--bg) 94%, transparent);
           backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
           border-top: 1px solid var(--line);
+          transform: translateY(110%); visibility: hidden;
+          transition: transform 0.25s ease, visibility 0.25s;
         }
+        .bar.show { transform: none; visibility: visible; }
         .bar .btn { width: 100%; min-height: 50px; }
       }
     </style>
@@ -329,7 +332,7 @@
             <h1><span class="ph">今日の吉方位から、</span><span class="ph">しあわせのおでかけへ。</span></h1>
             <p class="lead">
               <span class="ph">看護師のはるかなです。</span><br />
-              <span class="ph">生年月日で分かる</span><strong class="ph">無料の吉方位ツール</strong><span class="ph">と、</span><span class="ph">暮らしと仕事が</span><span class="ph">少しラクになる</span><span class="ph">手作りツールを</span><span class="ph">お届けしています。</span>
+              <strong class="ph">無料の吉方位ツール</strong><span class="ph">と、</span><span class="ph">手作りツールを</span><span class="ph">お届けします。</span>
             </p>
             <ul class="chips" aria-label="吉方位さんぽの特長">
               <li>無料</li>
@@ -360,14 +363,14 @@
             <span class="eyebrow" aria-hidden="true">Free Tools</span>
             <h2 id="free-h">まずは、無料で使ってみる</h2>
           </div>
-          <p class="sec-lead">お出かけ前の小さな楽しみに。ご自分に合う方を選んでください。</p>
+          <p class="sec-lead"><span class="ph">お出かけ前の</span><span class="ph">小さな楽しみに。</span><span class="ph">ご自分に</span><span class="ph">合う方を</span><span class="ph">選んでください。</span></p>
 
           <div class="free-grid">
             <article class="free-card">
               <span class="badge">無料</span>
               <h3>吉方位さんぽ</h3>
               <p class="for">今日の吉方位を、さっと知りたい方に</p>
-              <p>生年月日から、今日の吉方位が分かる無料ツールです。お出かけ前の小さな楽しみにどうぞ。</p>
+              <p><span class="ph">生年月日から、</span><span class="ph">今日の</span><span class="ph">吉方位が</span><span class="ph">分かる無料ツールで</span><span class="ph">す。</span><span class="ph">お出かけ前の</span><span class="ph">小さな楽しみにどうぞ。</span></p>
               <a class="btn btn-sun btn-block" href="https://kanenana8376-blip.github.io/kippou/" target="_blank" rel="noopener">吉方位さんぽをひらく <span aria-hidden="true">→</span></a>
             </article>
 
@@ -375,7 +378,7 @@
               <span class="badge">無料</span>
               <h3>ふくさんぽ</h3>
               <p class="for">本命星や相性まで、じっくり見たい方に</p>
-              <p>吉方位や本命星、相性などが見られる吉方位ツールです。「今日の吉方位から、しあわせのおでかけへ。」</p>
+              <p><span class="ph">吉方位や</span><span class="ph">本命星、</span><span class="ph">相性などが見られる吉方位ツールで</span><span class="ph">す。</span><span class="ph">「今日の</span><span class="ph">吉方位から、</span><span class="ph">しあわせのおでかけへ。</span><span class="ph">」</span></p>
               <a class="btn btn-block" href="https://kanenana8376-blip.github.io/fukusanpo/" target="_blank" rel="noopener">ふくさんぽをひらく <span aria-hidden="true">→</span></a>
             </article>
           </div>
@@ -395,8 +398,8 @@
             </div>
             <div class="about-text">
               <h3>幸せの光を、あなたへ。</h3>
-              <p>看護師のはるかなです。あなたの『困った』を『よかった』に変えて、暮らしと仕事に小さな幸せを届けたいと思っています。</p>
-              <p>日々のなかで「あったらいいな」と思ったものを、ひとつずつ形にしています。</p>
+              <p><span class="ph">看護師の</span><span class="ph">はるかなです。</span><span class="ph">あなたの『困った』を『よかった』に変えて、</span><span class="ph">暮らしと仕事に</span><span class="ph">小さな幸せを届けたいと思っています。</span></p>
+              <p><span class="ph">日々のなかで「あったらいいな」と思ったものを、</span><span class="ph">ひとつずつ形に</span><span class="ph">しています。</span></p>
               <p class="sign">― 看護師・はるかな</p>
             </div>
           </div>
@@ -407,36 +410,36 @@
       <section id="works" aria-labelledby="works-h">
         <div class="wrap">
           <div class="sec-head">
-            <span class="eyebrow" aria-hidden="true">Handmade Tools</span>
+            <span class="eyebrow" aria-hidden="true">Works</span>
             <h2 id="works-h">ほかにも作っています</h2>
           </div>
-          <p class="sec-lead">お仕事や暮らしの「困った」から生まれたツールです。</p>
+          <p class="sec-lead"><span class="ph">お仕事や</span><span class="ph">暮らしの「困った」</span><span class="ph">から生まれたツールで</span><span class="ph">す。</span><span class="ph">画像を</span><span class="ph">タップすると、</span><span class="ph">画面を</span><span class="ph">大きく見られます。</span></p>
 
           <div class="works">
             <article class="work">
-              <div class="work-shot"><img src="assets/g4.jpg" alt="シフトリエ病棟版の画面" loading="lazy" /></div>
+              <button class="work-shot" type="button" data-zoom="assets/g4.jpg" data-alt="シフトリエ病棟版の画面" aria-label="シフトリエ病棟版の画面を拡大して見る"><img src="assets/g4.jpg" alt="" loading="lazy" /><span class="zoom-hint" aria-hidden="true">タップで拡大</span></button>
               <div class="work-body">
                 <h3>シフトリエ</h3>
                 <p>看護師の勤務表づくりをお手伝い。外来版と病棟版があります。</p>
-                <span class="tag">ご紹介のみ</span>
+                
               </div>
             </article>
 
             <article class="work">
-              <div class="work-shot"><img src="assets/g2.jpg" alt="名刺作成ツール Meishi Labの画面" loading="lazy" /></div>
+              <button class="work-shot" type="button" data-zoom="assets/g2.jpg" data-alt="名刺作成ツール Meishi Labの画面" aria-label="名刺作成ツール Meishi Labの画面を拡大して見る"><img src="assets/g2.jpg" alt="" loading="lazy" /><span class="zoom-hint" aria-hidden="true">タップで拡大</span></button>
               <div class="work-body">
                 <h3>名刺管理ツール</h3>
                 <p>名刺を写真に撮るだけで連絡先を読み取り。情報は端末の中だけに保存されます。</p>
-                <span class="tag">ご紹介のみ</span>
+                
               </div>
             </article>
 
             <article class="work">
-              <div class="work-shot"><img src="assets/g1.jpg" alt="Site Atelierの業種選択画面" loading="lazy" /></div>
+              <button class="work-shot" type="button" data-zoom="assets/g1.jpg" data-alt="Site Atelierの業種選択画面" aria-label="Site Atelierの業種選択画面を拡大して見る"><img src="assets/g1.jpg" alt="" loading="lazy" /><span class="zoom-hint" aria-hidden="true">タップで拡大</span></button>
               <div class="work-body">
                 <h3>Site Atelier</h3>
                 <p>業種を選ぶだけで、ページ構成と文章・デザインが入るホームページ制作ツール。</p>
-                <span class="tag">ご紹介のみ</span>
+                
               </div>
             </article>
 
@@ -445,37 +448,20 @@
               <div class="work-body">
                 <h3>情報収集サポート</h3>
                 <p>勤務前の患者さんの情報収集を助けるチェックリストの道具です。</p>
-                <span class="tag">ご紹介のみ</span>
+                
               </div>
             </article>
 
             <article class="work">
-              <div class="work-shot"><img src="assets/g5.jpg" alt="愛車査定シミュレーターの画面" loading="lazy" /></div>
+              <button class="work-shot" type="button" data-zoom="assets/g5.jpg" data-alt="愛車査定シミュレーターの画面" aria-label="愛車査定シミュレーターの画面を拡大して見る"><img src="assets/g5.jpg" alt="" loading="lazy" /><span class="zoom-hint" aria-hidden="true">タップで拡大</span></button>
               <div class="work-body">
                 <h3>愛車査定シミュレーター</h3>
                 <p>車両情報を入力して、査定の目安をシミュレーションできます。</p>
-                <span class="tag">ご紹介のみ</span>
+                
               </div>
             </article>
           </div>
-        </div>
-      </section>
-
-      <!-- ===== ギャラリー ===== -->
-      <section class="s-gallery" id="gallery" aria-labelledby="gallery-h">
-        <div class="wrap">
-          <div class="sec-head">
-            <span class="eyebrow" aria-hidden="true">Gallery</span>
-            <h2 id="gallery-h">画面をのぞいてみる</h2>
-          </div>
-          <div class="gallery-grid" tabindex="0" role="region" aria-label="ツールの画面（横にスクロールできます）">
-            <figure class="gallery-item"><img src="assets/g4.jpg" alt="シフトリエ病棟版の画面" loading="lazy" /><figcaption>シフトリエ 病棟版<br />勤務表を自動作成</figcaption></figure>
-            <figure class="gallery-item"><img src="assets/g2.jpg" alt="Meishi Labの画面" loading="lazy" /><figcaption>名刺作成ツール<br />Meishi Lab</figcaption></figure>
-            <figure class="gallery-item"><img src="assets/g1.jpg" alt="Site Atelierの画面" loading="lazy" /><figcaption>Site Atelier<br />業種を選んで制作</figcaption></figure>
-            <figure class="gallery-item"><img src="assets/g3.jpg" alt="Site Atelierで作ったネイルサロンのページ" loading="lazy" /><figcaption>Site Atelierの作例<br />ネイルサロン</figcaption></figure>
-            <figure class="gallery-item"><img src="assets/g5.jpg" alt="愛車査定シミュレーターの画面" loading="lazy" /><figcaption>愛車査定<br />シミュレーター</figcaption></figure>
-          </div>
-          <p class="gallery-hint">横にスワイプできます →</p>
+          <p class="works-note">気になるツールがあれば、<a href="https://line.me/R/ti/p/@041hozth" target="_blank" rel="noopener">公式LINE</a>からお気軽にお尋ねください。</p>
         </div>
       </section>
 
@@ -485,7 +471,7 @@
           <div class="line-card">
             <span class="eyebrow" aria-hidden="true">Present</span>
             <h2 id="line-h">公式LINEで、<span class="ph">「吉方位さんぽ」を</span><span class="ph">無料プレゼント</span></h2>
-            <p>お友だち追加で、すぐに使えます。ツールを使ってみた感想も、LINEのチャットから気軽に送ってください。いただいた声が、次のツール作りの力になります。</p>
+            <p><span class="ph">お友だち追加で</span><span class="ph">、</span><span class="ph">すぐに使えます。</span><span class="ph">ツールを</span><span class="ph">使ってみた感想も</span><span class="ph">、</span><span class="ph">LINEの</span><span class="ph">チャットから気軽に</span><span class="ph">送ってください。</span><span class="ph">いただいた声が</span><span class="ph">、</span><span class="ph">次の</span><span class="ph">ツール作りの力に</span><span class="ph">なります。</span></p>
             <a class="btn btn-line" href="https://line.me/R/ti/p/@041hozth" target="_blank" rel="noopener">LINEでお友だち追加 <span aria-hidden="true">→</span></a>
             <span class="or">毎日の吉方位は <a href="https://note.com/harukana_note" target="_blank" rel="noopener">noteで更新中</a></span>
           </div>
@@ -502,22 +488,22 @@
           <div class="links">
             <a class="link-card" href="https://note.com/harukana_note" target="_blank" rel="noopener">
               <span class="link-badge badge-note" aria-hidden="true">note</span>
-              <span class="link-text"><span class="link-name">note（毎日更新中）</span><span class="link-desc">毎日の吉方位と、看護師の日常やツール作りの話。</span></span>
+              <span class="link-text"><span class="link-name">note（毎日更新中）</span><span class="link-desc"><span class="ph">毎日の</span><span class="ph">吉方位と</span><span class="ph">、</span><span class="ph">看護師の</span><span class="ph">日常や</span><span class="ph">ツール作りの話。</span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
             <a class="link-card" href="https://line.me/R/ti/p/@041hozth" target="_blank" rel="noopener">
               <span class="link-badge badge-line" aria-hidden="true">LINE</span>
-              <span class="link-text"><span class="link-name">公式LINE「はるかな」</span><span class="link-desc">お友だち追加で「吉方位さんぽ」を無料プレゼント。</span></span>
+              <span class="link-text"><span class="link-name">公式LINE「はるかな」</span><span class="link-desc"><span class="ph">お友だち追加で</span><span class="ph">「吉方位さんぽ」を無料プレゼント。</span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
             <a class="link-card" href="https://www.instagram.com/harukana_note/" target="_blank" rel="noopener">
               <span class="link-badge badge-insta" aria-hidden="true">Insta</span>
-              <span class="link-text"><span class="link-name">Instagram</span><span class="link-desc">@harukana_note ／ noteの記事を写真と一緒に紹介。</span></span>
+              <span class="link-text"><span class="link-name">Instagram</span><span class="link-desc"><span class="ph">@harukana_note ／ noteの</span><span class="ph">記事を</span><span class="ph">写真と</span><span class="ph">一緒に</span><span class="ph">紹介。</span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
             <a class="link-card" href="https://www.facebook.com/profile.php?id=61596746383562" target="_blank" rel="noopener">
               <span class="link-badge badge-fb" aria-hidden="true">f</span>
-              <span class="link-text"><span class="link-name">Facebookページ「はるかな」</span><span class="link-desc">ツール作りのことや、日々の発信。</span></span>
+              <span class="link-text"><span class="link-name">Facebookページ「はるかな」</span><span class="link-desc"><span class="ph">ツール作りのことや、</span><span class="ph">日々の発信。</span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
           </div>
@@ -543,9 +529,42 @@
       <small>HARUKANA（はるかな）</small>
     </footer>
 
-    <!-- スマホ用：いつでも押せる固定ボタン -->
-    <div class="bar">
+    <dialog id="zoom" aria-label="ツール画面の拡大">
+      <img src="" alt="" />
+      <button type="button" data-close>閉じる</button>
+    </dialog>
+
+    <!-- スマホ用：途中から出る固定ボタン -->
+    <div class="bar" id="bar">
       <a class="btn btn-sun" href="https://kanenana8376-blip.github.io/kippou/" target="_blank" rel="noopener">今日の吉方位を見る（無料） <span aria-hidden="true">→</span></a>
     </div>
+  <script>
+      (function () {
+        var bar = document.getElementById("bar");
+        if (!bar || !("IntersectionObserver" in window)) { if (bar) bar.classList.add("show"); return; }
+        var hide = { hero: true, line: false, foot: false };
+        function update() { bar.classList.toggle("show", !hide.hero && !hide.line && !hide.foot); }
+        function watch(el, key) {
+          if (!el) return;
+          new IntersectionObserver(function (e) { hide[key] = e[0].isIntersecting; update(); }).observe(el);
+        }
+        watch(document.querySelector(".hero-cta"), "hero");
+        watch(document.getElementById("line"), "line");
+        watch(document.querySelector("footer"), "foot");
+      })();
+      (function () {
+        var dlg = document.getElementById("zoom");
+        if (!dlg || !dlg.showModal) return;
+        var img = dlg.querySelector("img");
+        document.querySelectorAll("[data-zoom]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            img.src = b.getAttribute("data-zoom");
+            img.alt = b.getAttribute("data-alt") || "";
+            dlg.showModal();
+          });
+        });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+      })();
+    </script>
   </body>
 </html>
