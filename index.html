@@ -108,6 +108,7 @@
       .btn-line { background: var(--line-green-deep); border-color: var(--line-green-deep); box-shadow: 0 6px 16px rgba(3, 122, 52, 0.28); }
       .btn-sm { min-height: 44px; padding: 8px 18px; font-size: 15px; white-space: nowrap; }
       .hero-cta .btn, .bar .btn { white-space: nowrap; }
+      @media (max-width: 370px) { .hero-cta .btn, .bar .btn { white-space: normal; font-size: 15px; padding-inline: 16px; } }
       .btn-block { width: 100%; }
       @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .bar { transition: none; } html { scroll-behavior: auto; } }
 
@@ -135,7 +136,8 @@
           radial-gradient(ellipse 60% 50% at 85% 10%, var(--sun-pale), transparent 70%),
           radial-gradient(ellipse 50% 40% at 0% 80%, var(--leaf-pale), transparent 70%);
       }
-      .hero-inner { display: grid; gap: 26px; align-items: center; }
+      .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: center; }
+      .hero-inner > * { min-width: 0; }
       .hero-media {
         position: relative; container-type: inline-size;
         border-radius: var(--radius-lg); overflow: hidden;
@@ -173,7 +175,7 @@
       .hero-cta .sub-note { font-size: 14px; color: var(--ink-soft); text-align: center; margin-top: -4px; }
       @media (min-width: 860px) {
         .hero { padding: 56px 0 72px; }
-        .hero-inner { grid-template-columns: 1.05fr 0.95fr; gap: 56px; }
+        .hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; }
         .hero-media { order: 2; }
         .hero-cta { display: flex; flex-wrap: wrap; }
         .hero-cta .sub-note { grid-column: 1 / -1; text-align: left; }
@@ -387,7 +389,7 @@
               <span class="badge">無料</span>
               <h3>吉方位さんぽ</h3>
               <p class="for">今日の吉方位を、さっと知りたい方に</p>
-              <p><span class="ph">生年月日から、</span><span class="ph">今日の</span><span class="ph">吉方位が</span><span class="ph">分かる無料ツールで</span><span class="ph">す。</span><span class="ph">お出かけ前の</span><span class="ph">小さな楽しみにどうぞ。</span></p>
+              <p><span class="ph">生年月日から、</span><span class="ph">今日の</span><span class="ph">吉方位が</span><span class="ph">分かる無料ツールです。</span><span class="ph">お出かけ前の</span><span class="ph">小さな楽しみにどうぞ。</span></p>
               <a class="btn btn-sun btn-block" href="https://kanenana8376-blip.github.io/kippou/" target="_blank" rel="noopener">吉方位さんぽをひらく <span aria-hidden="true">→</span></a>
             </article>
 
@@ -395,7 +397,7 @@
               <span class="badge">無料</span>
               <h3>ふくさんぽ</h3>
               <p class="for">本命星や相性まで、じっくり見たい方に</p>
-              <p><span class="ph">吉方位や</span><span class="ph">本命星、</span><span class="ph">相性などが見られる吉方位ツールで</span><span class="ph">す。</span><span class="ph">「今日の</span><span class="ph">吉方位から、</span><span class="ph">しあわせのおでかけへ。</span><span class="ph">」</span></p>
+              <p><span class="ph">吉方位や</span><span class="ph">本命星、</span><span class="ph">相性などが見られる吉方位ツールです。</span><span class="ph">「今日の</span><span class="ph">吉方位から、</span><span class="ph">しあわせのおでかけへ。」</span></p>
               <a class="btn btn-block" href="https://kanenana8376-blip.github.io/fukusanpo/" target="_blank" rel="noopener">ふくさんぽをひらく <span aria-hidden="true">→</span></a>
             </article>
           </div>
@@ -446,7 +448,7 @@
             <span class="eyebrow" aria-hidden="true">Works</span>
             <h2 id="works-h">ほかにも作っています</h2>
           </div>
-          <p class="sec-lead"><span class="ph">お仕事や</span><span class="ph">暮らしの「困った」</span><span class="ph">から生まれたツールで</span><span class="ph">す。</span><span class="ph">画像を</span><span class="ph">タップすると、</span><span class="ph">画面を</span><span class="ph">大きく見られます。</span></p>
+          <p class="sec-lead"><span class="ph">お仕事や</span><span class="ph">暮らしの「困った」</span><span class="ph">から生まれたツールです。</span><span class="ph">画像を</span><span class="ph">タップすると、</span><span class="ph">画面を</span><span class="ph">大きく見られます。</span></p>
 
           <div class="works">
             <article class="work">
@@ -504,7 +506,7 @@
           <div class="line-card">
             <span class="eyebrow" aria-hidden="true">Present</span>
             <h2 id="line-h">公式LINEで、<span class="ph">「吉方位さんぽ」を</span><span class="ph">無料プレゼント</span></h2>
-            <p><span class="ph">お友だち追加で</span><span class="ph">、</span><span class="ph">無料プレゼントをお届けします。</span><span class="ph">ツールを</span><span class="ph">使ってみた感想も</span><span class="ph">、</span><span class="ph">LINEの</span><span class="ph">チャットから気軽に</span><span class="ph">送ってください。</span><span class="ph">いただいた声が</span><span class="ph">、</span><span class="ph">次の</span><span class="ph">ツール作りの力に</span><span class="ph">なります。</span></p>
+            <p><span class="ph">お友だち追加で、</span><span class="ph">無料プレゼントをお届けします。</span><span class="ph">ツールを</span><span class="ph">使ってみた感想も、</span><span class="ph">LINEの</span><span class="ph">チャットから気軽に</span><span class="ph">送ってください。</span><span class="ph">いただいた声が、</span><span class="ph">次の</span><span class="ph">ツール作りの力になります。</span></p>
             <a class="btn btn-line" href="https://line.me/R/ti/p/@041hozth" target="_blank" rel="noopener">LINEでお友だち追加 <span aria-hidden="true">→</span></a>
             <span class="or">毎日の吉方位は <a href="https://note.com/harukana_note" target="_blank" rel="noopener">noteで更新中</a></span>
           </div>
@@ -521,22 +523,22 @@
           <div class="links">
             <a class="link-card" href="https://note.com/harukana_note" target="_blank" rel="noopener">
               <span class="link-badge badge-note" aria-hidden="true">note</span>
-              <span class="link-text"><span class="link-name">note（毎日更新中）</span><span class="link-desc"><span class="ph">毎日の</span><span class="ph">吉方位と</span><span class="ph">、</span><span class="ph">看護師の</span><span class="ph">日常や</span><span class="ph">ツール作りの話。</span></span></span>
+              <span class="link-text"><span class="link-name">note（毎日更新中）</span><span class="link-desc"><span class="ph">毎日の</span><span class="ph">吉方位と、</span><span class="ph">看護師の</span><span class="ph">日常や</span><span class="ph">ツール作りの話。</span></span></span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
             <a class="link-card" href="https://line.me/R/ti/p/@041hozth" target="_blank" rel="noopener">
               <span class="link-badge badge-line" aria-hidden="true">LINE</span>
-              <span class="link-text"><span class="link-name">公式LINE「はるかな」</span><span class="link-desc"><span class="ph">お友だち追加で</span><span class="ph">「吉方位さんぽ」を無料プレゼント。</span></span></span>
+              <span class="link-text"><span class="link-name">公式LINE「はるかな」</span><span class="link-desc"><span class="ph">お友だち追加で「吉方位さんぽ」を無料プレゼント。</span></span></span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
             <a class="link-card" href="https://www.instagram.com/harukana_note/" target="_blank" rel="noopener">
               <span class="link-badge badge-insta" aria-hidden="true">Insta</span>
-              <span class="link-text"><span class="link-name">Instagram</span><span class="link-desc"><span class="ph">@harukana_note ／ noteの</span><span class="ph">記事を</span><span class="ph">写真と</span><span class="ph">一緒に</span><span class="ph">紹介。</span></span></span>
+              <span class="link-text"><span class="link-name">Instagram</span><span class="link-desc"><span class="ph">@harukana_note ／ noteの</span><span class="ph">記事を</span><span class="ph">写真と</span><span class="ph">一緒に</span><span class="ph">紹介。</span></span></span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
             <a class="link-card" href="https://www.facebook.com/profile.php?id=61596746383562" target="_blank" rel="noopener">
               <span class="link-badge badge-fb" aria-hidden="true">f</span>
-              <span class="link-text"><span class="link-name">Facebookページ「はるかな」</span><span class="link-desc"><span class="ph">ツール作りのことや、</span><span class="ph">日々の発信。</span></span></span>
+              <span class="link-text"><span class="link-name">Facebookページ「はるかな」</span><span class="link-desc"><span class="ph">ツール作りのことや、</span><span class="ph">日々の発信。</span></span></span></span></span>
               <span class="chev" aria-hidden="true">›</span>
             </a>
           </div>
