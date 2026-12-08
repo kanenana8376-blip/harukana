@@ -146,18 +146,21 @@
         aspect-ratio: 7 / 3;
       }
       .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+      .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(30, 48, 20, 0.5) 0%, rgba(30, 48, 20, 0.28) 38%, rgba(30, 48, 20, 0) 62%); }
       .hero-mark {
-        position: absolute; left: 5cqw; top: 50%; transform: translateY(-50%);
-        color: #fff; display: flex; flex-direction: column; align-items: center; gap: 1.2cqw;
-        text-shadow: 0 2px 14px rgba(40, 50, 30, 0.45);
+        position: absolute; z-index: 1; left: 5cqw; top: 50%; transform: translateY(-50%);
+        color: #fff; display: flex; flex-direction: column; align-items: center; gap: 1.4cqw;
+        text-shadow: 0 2px 6px rgba(20, 35, 12, 0.55), 0 4px 22px rgba(20, 35, 12, 0.5);
       }
-      .hero-mark b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 5.6cqw; letter-spacing: 0.2em; margin-right: -0.2em; line-height: 1.1; }
+      .hero-mark strong { font-family: var(--f-round); font-weight: 900; font-size: 10.5cqw; letter-spacing: 0.08em; margin-right: -0.08em; line-height: 1.05; }
+      .hero-mark b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 4.4cqw; letter-spacing: 0.3em; margin-right: -0.3em; line-height: 1.1; }
       .hero-mark span { font-family: var(--f-round); font-weight: 700; font-size: 2.6cqw; letter-spacing: 0.5em; margin-right: -0.5em; }
       @media (max-width: 859px) {
         .hero-media { aspect-ratio: 2 / 1; }
         .hero-media img { object-position: 45% 50%; }
         .hero-mark { left: 4.5cqw; gap: 1.6cqw; }
-        .hero-mark b { font-size: 7cqw; }
+        .hero-mark strong { font-size: 12.5cqw; }
+        .hero-mark b { font-size: 5cqw; }
         .hero-mark span { font-size: 3.6cqw; }
       }
       .overline { font-family: var(--f-display); font-style: italic; font-weight: 600; color: var(--leaf-deep); letter-spacing: 0.14em; font-size: 18px; }
@@ -403,7 +406,7 @@
         <div class="wrap hero-inner">
           <div class="hero-media">
             <img src="assets/hero.jpg" alt="もふもふの太陽のキャラクターと、若葉の鉢植え" width="1400" height="600" />
-            <p class="hero-mark"><b>HARUKANA</b><span>陽兼菜</span></p>
+            <p class="hero-mark"><strong>はるかな</strong><b>HARUKANA</b><span>陽兼菜</span></p>
           </div>
           <div class="hero-text">
             <p class="overline">Fortune &amp; Handmade Tools</p>
