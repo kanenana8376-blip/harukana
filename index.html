@@ -216,7 +216,8 @@
       .free-card h3 { font-size: 24px; font-weight: 900; }
       .free-card .for { font-weight: 700; color: var(--leaf-deep); font-family: var(--f-round); font-size: 15px; }
       .free-card p { color: var(--ink-soft); flex: 1; }
-      @media (min-width: 760px) { .free-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 760px) { .free-grid { grid-template-columns: 1fr 1fr; } .free-grid .free-card:nth-child(3) { grid-column: 1 / -1; } }
+      @media (min-width: 1000px) { .free-grid { grid-template-columns: repeat(3, 1fr); } .free-grid .free-card:nth-child(3) { grid-column: auto; } }
 
       /* About */
       .s-about { background: var(--bg-soft); }
@@ -502,6 +503,14 @@
               <p class="for">本命星や相性まで、じっくり見たい方に</p>
               <p><span class="ph">吉方位や</span><span class="ph">本命星、</span><span class="ph">相性などが</span><span class="ph">見られる</span><span class="ph">吉方位ツールです。</span><span class="ph">「今日の吉方位から、</span><span class="ph">しあわせのおでかけへ。」</span></p>
               <a class="btn btn-block" href="https://kanenana8376-blip.github.io/fukusanpo/" target="_blank" rel="noopener">ふくさんぽをひらく <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="free-card">
+              <span class="badge">無料</span>
+              <h3>自己理解ツール</h3>
+              <p class="for">自分の強みを、やさしく知りたい方に</p>
+              <p><span class="ph">32の質問で、</span><span class="ph">あなたの強みや</span><span class="ph">これからのヒントが</span><span class="ph">見つかる</span><span class="ph">無料ツールです。</span><span class="ph">公式のMBTI検査では</span><span class="ph">ありません。</span></p>
+              <a class="btn btn-block" href="self-check/" target="_blank" rel="noopener">診断をはじめる <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </div>
